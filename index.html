@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanii's Surprise 💛</title>
+<style>
+body { margin:0; font-family:'Comic Sans MS', cursive; background: linear-gradient(135deg, #fff176, #f9e79f); overflow:hidden; text-align:center; color:#333;}
+h1{margin-top:200px; opacity:0; transition:opacity 2s;}
+.flower,.heart{position:absolute; width:25px; height:25px; opacity:0.8;}
+button{background:pink; border:none; border-radius:15px; padding:12px 25px; font-size:16px; font-weight:bold; cursor:pointer; animation:pop 1s ease-in-out infinite alternate;}
+@keyframes pop{0%{transform:scale(1);}100%{transform:scale(1.1);}}
+.popup{display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:#ffe6f0; border-radius:20px; padding:30px; box-shadow:0px 0px 15px rgba(0,0,0,0.2); animation:shake 0.5s;}
+@keyframes shake{0%,100%{transform:translate(-50%,-50%) rotate(0deg);}25%{transform:translate(-48%,-52%) rotate(-2deg);}75%{transform:translate(-52%,-48%) rotate(2deg);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.firework{position:absolute; width:10px; height:10px; background:radial-gradient(circle, yellow, pink); border-radius:50%; animation:explode 1s linear infinite;}
+@keyframes explode{from{transform:scale(0);opacity:1;}to{transform:scale(5);opacity:0;}}
+</style>
+</head>
+<body>
+<h1 id="welcome">Hello Tanii!! 💛</h1>
+<button id="btn1">ISSE DABAOO MERI BUNDI KI LADDU 💐</button>
+<div id="popup1" class="popup"></div>
+<div id="popup2" class="popup"></div>
+<div id="finalPopup" class="popup"></div>
+<script>
+window.onload = () => {
+  const welcome=document.getElementById('welcome');
+  welcome.style.opacity=1;
+  spawnFlowers();
+};
+function spawnFlowers(){
+  for(let i=0;i<20;i++){
+    const f=document.createElement('div');
+    f.className='flower';
+    f.innerHTML='🌼';
+    f.style.left=Math.random()*100+'vw';
+    f.style.top=Math.random()*100+'vh';
+    document.body.appendChild(f);
+  }
+}
+const btn1=document.getElementById('btn1');
+const popup1=document.getElementById('popup1');
+const popup2=document.getElementById('popup2');
+const finalPopup=document.getElementById('finalPopup');
+
+btn1.onclick=()=>{
+  btn1.style.display='none';
+  showLyrics(popup1,["TERI NAZRON KA DIL PE HUA HAI ASAR","TU MERA MEHBOOB HAI JAANA","TERI ULFAT MEIN JEETA HAR PAL","TU IK TOHFA HAI KHUDA KA"],()=>{
+    heartsBurst();
+    setTimeout(()=>{
+      const nextBtn=document.createElement('button');
+      nextBtn.textContent='AUR EK BAAR DABAOO AAPKE KUCCHUU PUCCHUU KE LIYE 💖';
+      document.body.appendChild(nextBtn);
+      nextBtn.onclick=()=>{ nextBtn.remove(); showLyrics(popup2,["PASSION TERE LIYE MERA INCREASE HO GAYA","TU HI DAY LAGE","MUJHE MERI NIGHT LAGE","MUJHE FUTURE MERA TERE SANG BRIGHT LAGE"],()=>{ floatingTexts(); setTimeout(()=>{ const loveBtn=document.createElement('button'); loveBtn.textContent='IF YOU LOVE MOHIII THEN CLICK 💘'; document.body.appendChild(loveBtn); loveBtn.onclick=()=>{ loveBtn.remove(); firecrackers(); setTimeout(()=>{ showLyrics(finalPopup,["NOTE - THIS IS FROM MOHII TO HIS ONLY BUNDI KI LADDU, BABDII, BABYYY, JAANUU.. OKIEEE JAAANNUU?","I LOVE YOU TANII BABYYY FOREVER, I JUST WANNA BE YOURSS","DARIYA DE AGGE, AMBAR JHUK JAAWE","TENU SANG RAKHNA.","TAARA NA DISSE, YA CHAANN KHO JAAWE,","TENU SANG RAKHNA."]); },3000);}; },2000); }); }; },1000);
+  });
+};
+function showLyrics(popup,lines,callback){
+  popup.style.display='block';
+  popup.innerHTML='';
+  let i=0;
+  const interval=setInterval(()=>{
+    popup.innerHTML+=lines[i]+'<br>';
+    popup.style.animation='shake 0.5s';
+    popup.offsetHeight;
+    popup.style.animation=null;
+    if(popup===popup2) heartPop();
+    i++;
+    if(i===lines.length){ clearInterval(interval); if(callback) callback(); }
+  },2000);
+}
+function heartsBurst(){
+  for(let i=0;i<20;i++){
+    const heart=document.createElement('div');
+    heart.className='heart';
+    heart.innerHTML=Math.random()>0.5?'💛':'💖';
+    heart.style.left=Math.random()*100+'vw';
+    heart.style.top=Math.random()*100+'vh';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),2000);
+  }
+}
+function heartPop(){
+  const heart=document.createElement('div');
+  heart.className='heart';
+  heart.innerHTML='💛';
+  heart.style.left=Math.random()*100+'vw';
+  heart.style.top=Math.random()*100+'vh';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),1500);
+}
+function floatingTexts(){
+  const words=["MERII BUNDI KI LADDU","MERI RASSMALAII","AAPKAHOLIC","JAANU","BAABBDII"];
+  words.forEach((w,i)=>{ setTimeout(()=>{ const span=document.createElement('span'); span.textContent=w; span.style.position='absolute'; span.style.left=Math.random()*100+'vw'; span.style.top=Math.random()*100+'vh'; span.style.color='deeppink'; span.style.fontWeight='bold'; document.body.appendChild(span); setTimeout(()=>span.remove(),2000); },i*600); });
+}
+function firecrackers(){
+  for(let i=0;i<50;i++){
+    const fw=document.createElement('div');
+    fw.className='firework';
+    fw.style.left=Math.random()*100+'vw';
+    fw.style.top=Math.random()*100+'vh';
+    document.body.appendChild(fw);
+    setTimeout(()=>fw.remove(),1000);
+  }
+}
+</script>
+</body>
+</html>
